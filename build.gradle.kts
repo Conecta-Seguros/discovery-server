@@ -23,6 +23,10 @@ repositories {
 	mavenCentral()
 }
 
+dependencyLocking {
+	lockAllConfigurations()
+}
+
 extra["springCloudVersion"] = "2025.1.1"
 
 dependencies {
