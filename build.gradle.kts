@@ -1,6 +1,6 @@
 plugins {
 	java
-	id("org.springframework.boot") version "4.0.3"
+	id("org.springframework.boot") version "4.0.10"
 	id("io.spring.dependency-management") version "1.1.7"
 	jacoco
 }
@@ -27,7 +27,7 @@ dependencyLocking {
 	lockAllConfigurations()
 }
 
-extra["springCloudVersion"] = "2025.1.1"
+extra["springCloudVersion"] = "2025.1.5"
 
 dependencies {
 	// Spring Boot dependencies
@@ -62,11 +62,15 @@ dependencies {
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+// Patched versions for dependencies flagged by the security scan.
+extra["httpcore5.version"] = "5.4.3"
+
 dependencyManagement {
 	imports {
 		mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
 	}
     dependencies {
+        dependency("com.google.guava:guava:33.7.2-jre")
         dependency("com.github.ben-manes.caffeine:caffeine:3.2.3")
         dependency("io.github.cdimascio:dotenv-java:3.2.0")
         dependency("com.thoughtworks.xstream:xstream:1.4.21")
