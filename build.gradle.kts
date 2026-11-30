@@ -64,6 +64,7 @@ dependencies {
 
 // Patched versions for dependencies flagged by the security scan.
 extra["httpcore5.version"] = "5.4.3"
+extra["httpclient5.version"] = "5.6.3"
 
 dependencyManagement {
 	imports {
